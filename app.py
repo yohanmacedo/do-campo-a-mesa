@@ -55,9 +55,9 @@ def produtores():
 def perfil():
     return render_template("perfil.html")
 
-@app.route("/carrinho")
+@app.route("/sacola")
 def carrinho():
-    return render_template("carrinho.html")
+    return render_template("sacola.html")
 
 @app.route("/cadastrar_produto", methods=["GET", "POST"])
 def cadastro_produto():
@@ -75,6 +75,7 @@ def cadastro_produto():
                 float(request.form["preco"]),
                 request.form["unidade"],
                 request.form["categoria"],
+                request.form[""],
         )
         )
         conexao.commit()
