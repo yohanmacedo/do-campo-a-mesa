@@ -70,14 +70,14 @@ def cadastro_produto():
     if request.method == "POST":
         conexao = conectar()
         conexao.execute(
-            "INSERT INTO produtos (nome, produtor, preco, unidade, categoria, descricao) VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO produtos (nome, preco, unidade, categoria, descricao, usuario_id) VALUES (?, ?, ?, ?, ?, ?)",
         (
-                request.form["nome"],
-                "nao informado",
-                float(request.form["preco"]),
-                request.form["unidade"],
-                request.form["categoria"],
-                request.form["descição"],
+            request.form["nome"],
+            float(request.form["preco"]),
+            request.form["unidade"],
+            request.form["categoria"],
+            request.form["descricao"],
+            session["usuario_id"],
         )
         )
         conexao.commit()
