@@ -94,26 +94,57 @@ def cadastrar_usuario():
         senha = request.form["senha"]
         tipo = request.form["tipo"]
 
-        senha_hash = generate_password_hash(senha)
-
         if tipo not in ("agricultor", "consumidor"):
             abort(400)
 
+        senha_hash = generate_password_hash(senha)
+
         conexao = conectar()
         try:
-            conexao.execute(
+            cursor = conexao.execute(
                 "INSERT INTO usuarios (nome, email, senha_hash, tipo) VALUES (?, ?, ?, ?)",
                 (nome, email, senha_hash, tipo)
             )
             conexao.commit()
+
+            session["usuario_id"] = cursor.lastrowid
+            session["nome"] = nome
+            session["tipo"] = tipo
         except sqlite3.IntegrityError:
             return "Email já cadastrado!"
         finally:
             conexao.close()
 
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
     return render_template("cadastrar_usuario.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        senha = request.form["senha"]
+
+        conexao = conectar()
+        usuario = conexao.execute(
+            "SELECT * FROM usuarios WHERE email = ?", (email,)
+        ).fetchone()
+        conexao.close()
+
+        if usuario and check_password_hash(usuario["senha_hash"], senha):
+            session["usuario_id"] = usuario["id"]
+            session["nome"] = usuario["nome"]
+            session["tipo"] = usuario["tipo"]
+            return redirect(url_for("index"))
+
+        return "E-mail ou senha incorretos."
+
+    return render_template("login.html")
+
+@app.route("/sair")
+def sair():
+    session.clear()
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)
