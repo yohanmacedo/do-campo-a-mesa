@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, abort, redirect, url_for
+from flask import Flask, render_template, request, abort, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
@@ -8,6 +8,8 @@ def conectar():
     return conexao
 
 app = Flask(__name__)
+
+app.secret_key = "olaolaolaoaolaolalolalaloloaolaoaolal"
 
 @app.route("/")
 def index():
@@ -68,14 +70,14 @@ def cadastro_produto():
     if request.method == "POST":
         conexao = conectar()
         conexao.execute(
-            "INSERT INTO produtos (nome, produtor, preco, unidade, categoria) VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO produtos (nome, produtor, preco, unidade, categoria, descricao) VALUES (?, ?, ?, ?, ?)",
         (
                 request.form["nome"],
                 "nao informado",
                 float(request.form["preco"]),
                 request.form["unidade"],
                 request.form["categoria"],
-                request.form[""],
+                request.form["descição"],
         )
         )
         conexao.commit()

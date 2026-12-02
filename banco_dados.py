@@ -16,8 +16,8 @@ cursor.execute("""
 """)
 for produto in PRODUTOS:
     cursor.execute(
-    "INSERT INTO produtos (nome, produtor, preco, unidade, categoria) VALUES (?, ?, ?, ?, ?)",
-    (produto["nome"], produto["produtor"], produto["preco"], produto["unidade"], produto["categoria"]),
+    "INSERT INTO produtos (nome, produtor, preco, unidade, categoria, descricao) VALUES (?, ?, ?, ?, ?)",
+    (produto["nome"], produto["produtor"], produto["preco"], produto["unidade"], produto["categoria"], produto["descricao"]),
     )
 
 conexao.commit()
