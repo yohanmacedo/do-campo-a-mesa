@@ -152,5 +152,21 @@ def sair():
     session.clear()
     return redirect(url_for("index"))
 
+@app.route("/meus-produtos")
+def meus_produtos():
+    if "usuario_id" not in session:
+        return redirect(url_for("login"))
+    if session["tipo"] != "agricultor":
+        abort(403)
+
+    conexao = conectar()
+    produtos = conexao.execute(
+        "SELECT * FROM produtos WHERE usuario_id = ?",
+        (session["usuario_id"],)
+    ).fetchall()
+    conexao.close()
+
+    return render_template("meus_produtos.html", produtos=produtos)
+
 if __name__ == "__main__":
     app.run(debug=True)

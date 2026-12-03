@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Meus Produtos</title>
+
+</head>
+<body>
+    <h1>Meus produtos</h1>
+
+<div class="lista_produtos">
+    {% for produto in produtos %}
+    <article class="card-produto">
+        
+        <h3>{{ produto.nome }}</h3>
+        <p>R$ {{ "%.2f"|format(produto.preco) }} / {{ produto.unidade }}</p>
+        <p>{{ produto.categoria }}</p>
+    </article>
+    {% endfor %}
+</div>
+</body>
+</html>
