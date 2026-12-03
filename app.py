@@ -63,8 +63,14 @@ def carrinho():
 
 @app.route("/cadastrar_produto", methods=["GET", "POST"])
 def cadastro_produto():
+    if "usuario_id" not in session:
+        return redirect(url_for("login"))
+
+    if session["tipo"] != "agricultor":
+        abort(403)
+
     conexao = conectar()
-    categorias = conexao.execute("SELECT DISTINCT categoria FROM produtos").fetchall()
+    categorias = conexao.execute("SELECT nome FROM categorias ORDER BY nome").fetchall()
     conexao.close()
 
     if request.method == "POST":

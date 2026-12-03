@@ -28,7 +28,7 @@
         <select id="categoria" name="categoria" required>
             <option value="">Escolha...</option>
             {% for c in categorias %}
-            <option value="{{ c['categoria'] }}">{{ c["categoria"] }}</option>
+            <option value="{{ c['nome'] }}">{{ c["nome"] }}</option>
             {% endfor %}
         </select>
         <br>

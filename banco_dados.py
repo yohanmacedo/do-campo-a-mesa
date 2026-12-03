@@ -4,17 +4,7 @@ conexao = sqlite3.connect("loja.db")
 cursor = conexao.cursor()
 
 cursor.execute("""
-    CREATE TABLE IF NOT EXISTS usuarios (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT NOT NULL,
-        email TEXT NOT NULL UNIQUE,
-        senha_hash TEXT NOT NULL,
-        tipo TEXT NOT NULL
-    )
-""")
-
-cursor.execute("""
-    CREATE TABLE IF NOT EXISTS produtos (
+    CREATE TABLE produtos (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
         preco REAL NOT NULL,
@@ -25,6 +15,17 @@ cursor.execute("""
     )
 """)
 
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS categorias (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL UNIQUE
+    )
+""")
+
+CATEGORIAS = ["Verduras", "Legumes", "Raízes", "Frutas", "Ovos e laticínios", "Doces e mel"]
+
+for nome in CATEGORIAS:
+    cursor.execute("INSERT OR IGNORE INTO categorias (nome) VALUES (?)", (nome,))
 
 conexao.commit()
 conexao.close()
